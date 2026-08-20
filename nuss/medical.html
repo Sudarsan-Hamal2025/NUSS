@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Health Services Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --health-blue: #007bff;
+            --health-green: #28a745;
+            --emergency-red: #dc3545;
+        }
+
+        .health-header {
+            background: linear-gradient(90deg, var(--health-blue), #0056b3);
+            color: white;
+        }
+
+        .service-card-health {
+            border-top: 4px solid var(--health-green);
+            transition: transform 0.3s;
+        }
+
+        .emergency-banner {
+            background: var(--emergency-red);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            animation: pulseAlert 1.5s infinite;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .bed-availability {
+            background: #e8f4f8;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+   
+
+    <nav class="navbar navbar-expand-lg navbar-dark health-header">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/download1.jpeg" alt="Health Services" style="height: 45px;">
+                National Health Portal
+            </a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#hospitals">Hospitals</a></li>
+                <li class="nav-item"><a class="nav-link" href="#emergency">Emergency</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  
+    <div class="emergency-banner">
+        <h5>Emergency Services: Call 102 | Ambulance: 103 | COVID Helpline: 104</h5>
+    </div>
+
+    
+    <section class="container my-5">
+        <div class="bed-availability">
+            <h3>Find Healthcare Facilities</h3>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <select class="form-select" id="healthProvince">
+                        <option>Select Province</option>
+                        <option>Province 1</option>
+                        <option>Madhesh Province</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select" id="healthDistrict">
+                        <option>Select District</option>
+                        <option>Kathmandu</option>
+                        <option>Lalitpur</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select" id="facilityType">
+                        <option>Facility Type</option>
+                        <option>Government Hospital</option>
+                        <option>Private Hospital</option>
+                        <option>Health Post</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section id="services" class="container my-5">
+        <h2 class="mb-4">Medical Services</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card-health h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-heart-pulse fs-3 text-danger me-3"></i>
+                            <h5>Doctor Appointment</h5>
+                        </div>
+                        <p>Book consultations with specialists</p>
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+     <section id="services" class="container my-5">
+        <h2 class="mb-4">Private Medical Services</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card-health h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-heart-pulse fs-3 text-danger me-3"></i>
+                            <h5>Private Hospital details & services</h5>
+                        </div>
+                        <p> Explore and check the service you need.</p>
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                           <a href="explore.html" alt="explore" style="text-decoration: none; color: white;"> Explore Now</a>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    
+    <section id="hospitals" class="container my-5">
+        <h3>Hospital Services Status</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Bir Hospital</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5> Kanti Hospital</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5> Nepaljung Medical College</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Bheri Hospital</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Rapti Provincial Hospital</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Mahendra Hospital</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Kantipur Medical COllege</h5>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>General Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-warning" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bed-status">
+                                    <small>ICU Beds</small>
+                                    <div class="progress mt-1">
+                                        <div class="progress-bar bg-danger" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-info mt-3">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="modal fade" id="appointmentModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header health-header text-white">
+                    <h5>Book Medical Appointment</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label>Patient Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Select Department</label>
+                                <select class="form-select" required>
+                                    <option>General Medicine</option>
+                                    <option>Cardiology</option>
+                                    <option>Pediatrics</option>
+                                    <option> Psychiatrist</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Preferred Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Symptoms</label>
+                                <textarea class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Enter hospital name</label>
+                                <textarea class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Enter your Location </label>
+                                <textarea class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Enter doctor name (specific)</label>
+                                <textarea class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success">
+                                Confirm Appointment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <section class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Medical Records</h5>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Citizenship Number">
+                            <button class="btn btn-primary">Access Records</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Vaccination Booking</h5>
+                        <select class="form-select mb-3">
+                            <option>COVID-19 Vaccine</option>
+                            <option>Childhood Vaccines</option>
+                        </select>
+                        <button class="btn btn-warning">Schedule Vaccination</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Health Facility Filtering
+        document.getElementById('healthProvince').addEventListener('change', function() {
+            const districts = {
+                'Province 1': ['Kathmandu', 'Lalitpur', 'Bhaktapur'],
+                'Madhesh Province': ['Janakpur', 'Siraha', 'Dhanusha']
+            };
+            const districtSelect = document.getElementById('healthDistrict');
+            districtSelect.innerHTML = districts[this.value].map(d => 
+                `<option>${d}</option>`
+            ).join('');
+        });
+
+        // Appointment Handling
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Appointment booked successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('appointmentModal')).hide();
+        });
+
+        // Live Bed Status Updates
+        function updateBedAvailability() {
+            // Would connect to hospital API
+            document.querySelectorAll('.bed-status .progress-bar').forEach(bar => {
+                const newWidth = Math.floor(Math.random() * 100);
+                bar.style.width = `${newWidth}%`;
+                bar.textContent = `${newWidth}%`;
+            });
+        }
+        setInterval(updateBedAvailability, 5000);
+    </script>
+   
+</body>
+</html>

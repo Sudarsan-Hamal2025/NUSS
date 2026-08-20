@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>रोजगार नेपाल - Government Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+    <style>
+        :root {
+            --job-blue: #1a237e;
+            --job-green: #2e7d32;
+            --job-accent: #ffab00;
+        }
+
+        .job-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .urgent-badge {
+            background: var(--job-accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <header class="bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand" href="#">
+                <img src="images/download (1).jpeg" alt="रोजगार नेपाल" height="60">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                     <li class="nav-item"><a class="nav-link active" href="home.html">Home Page</a></li>
+                   
+                    <li class="nav-item"><a class="nav-link" href="#jobs">रोजगारी</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#employers">नियोजक</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#seekers">जागिरे</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#training">प्रशिक्षण</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="btn-group me-3">
+                        <button class="btn btn-sm btn-outline-secondary active">नेपाली</button>
+                        <button class="btn btn-sm btn-outline-secondary">English</button>
+                    </div>
+                   
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-job bg-primary text-white py-5">
+            <div class="container text-center">
+                <h1 class="display-4 mb-4">नेपालको आधिकारिक रोजगार पोर्टल</h1>
+                <div class="row g-3 justify-content-center">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="जागिर, पद, कम्पनी खोज्नुहोस्">
+                            <button class="btn btn-warning">खोज्नुहोस्</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <h2 class="mb-4">रोजगारीको श्रेणीहरू</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card job-card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-building fs-1 text-primary"></i>
+                            <h3 class="h5 mt-2">सरकारी जागिर</h3>
+                            <p class="text-muted">२३५ खाली पद</p>
+                        </div>
+                    </div>
+                </div>
+              
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <div class="row g-5">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>स्थान छान्नुहोस्</h4>
+                            <select class="form-select mb-3">
+                                <option>प्रदेश</option>
+                              
+                            </select>
+                            <select class="form-select">
+                                <option>जिल्ला</option>
+                             
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>प्रमुख जागिरहरू</h4>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5>सहायक अधिकृत</h5>
+                                        <small class="text-muted">प्रदेश १, सम्पर्क: ०१-४२३XXXX</small>
+                                    </div>
+                                    <span class="badge bg-danger urgent-badge">अन्तिम मिति: २०८०/०४/३०</span>
+                                </a>
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3>नियोजक पोर्टल</h3>
+                            <form>
+                                <div class="mb-3">
+                                    <label>कम्पनी दर्ता नं.</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <button class="btn btn-success">जागिर सार्वजनिक गर्नुहोस्</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3>जागिरे पोर्टल</h3>
+                            <div class="d-grid gap-3">
+                                <button class="btn btn-primary">बायोडाटा बनाउनुहोस्</button>
+                                <button class="btn btn-info">आवेदन स्थिति</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-light py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">रोजगार तथ्याङ्क</h2>
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="display-4 text-primary">१२,५००+</div>
+                        <p>सार्वजनिक जागिरहरू</p>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="display-4 text-success">८५,०००+</div>
+                        <p>दर्ता जागिरे</p>
+                    </div>
+               
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>सम्पर्क</h4>
+                    <p>रोजगार सेवा केन्द्र<br>
+                    काठमाडौं, नेपाल<br>
+                    फोन: १११-११११११</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>लिंकहरू</h4>
+                    <div class="d-flex flex-column">
+                        <a href="#" class="text-white">श्रम ऐन</a>
+                        <a href="#" class="text-white">आवेदन फारम</a>
+                        <a href="#" class="text-white">सहयोग</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

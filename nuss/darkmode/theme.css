@@ -1,0 +1,142 @@
+/* Dark Mode Theme */
+
+/* Light mode defaults */
+body {
+  background-color: white;
+  color: black;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark mode styles */
+body.dark-mode {
+  background-color: #121212;
+  color: white;
+}
+
+/* Container and form styling */
+body.dark-mode .container {
+  background: #1e1e1e;
+}
+
+body.dark-mode .form-section {
+  background: #2d2d2d;
+  color: white;
+}
+
+body.dark-mode .form-section h2 {
+  color: white;
+}
+
+body.dark-mode .input-group input {
+  color: white;
+  border-bottom: 2px solid #666;
+  background: transparent;
+}
+
+body.dark-mode .input-group label {
+  color: #aaa;
+}
+
+/* Service cards */
+body.dark-mode .service-card {
+  background: #2d2d2d;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Navigation */
+body.dark-mode .navbar {
+  background-color: #1e1e1e !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .navbar-brand img {
+  filter: brightness(0.8);
+}
+
+body.dark-mode .navbar-nav .nav-link {
+  color: #ddd !important;
+}
+
+body.dark-mode .navbar-nav .nav-link:hover {
+  color: #ff6b6b !important;
+}
+
+/* Dropdown menu */
+body.dark-mode .dropdown-menu {
+  background-color: #2d2d2d;
+  color: white;
+  border: 1px solid #444;
+}
+
+body.dark-mode .dropdown-item {
+  color: white;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background-color: #3a3a3a;
+}
+
+/* Buttons */
+body.dark-mode .btn {
+  background: #4ecdc4;
+  color: #333;
+  border: none;
+}
+
+body.dark-mode .btn:hover {
+  background: #ff6b6b;
+}
+
+/* Location selector */
+body.dark-mode .location-selector {
+  background: #003366;
+}
+
+/* Footer */
+body.dark-mode footer {
+  background: #003366;
+}
+
+/* Form controls */
+body.dark-mode select {
+  background-color: #2d2d2d;
+  color: white;
+  border: 1px solid #444;
+}
+
+body.dark-mode .form-control {
+  background-color: #2d2d2d;
+  color: white;
+  border: 1px solid #444;
+}
+
+body.dark-mode .form-control::placeholder {
+  color: #aaa;
+}
+
+/* Emergency banner */
+body.dark-mode .emergency-banner {
+  background: #b71c1c;
+}
+
+/* Toggle button */
+#darkModeToggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  background-color: #343a40;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 1000;
+  font-size: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+body.dark-mode #darkModeToggle {
+  background-color: #f8f9fa;
+  color: #000;
+}

@@ -1,0 +1,64 @@
+/* new.css */
+/* Base Styles */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.quick-access {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.service-grid {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+.service-card {
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+}
+
+.location-selector {
+    background: var(--gov-blue);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.location-fields {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+footer {
+    background: var(--gov-blue);
+    color: white;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Custom Bootstrap overrides */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.dropdown-item:focus, .dropdown-item:hover {
+    background-color: var(--gov-blue);
+    color: white;
+}

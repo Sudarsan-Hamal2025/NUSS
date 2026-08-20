@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Education Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --edu-blue: #1a73e8;
+            --edu-green: #28a745;
+            --edu-purple: #6f42c1;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--edu-blue), #0d47a1);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .timeline-step {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--edu-blue);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-mortarboard fs-3"></i> EduNepal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#admission">Admissions</a></li>
+                <li class="nav-item"><a class="nav-link" href="#scholarship">Scholarships</a></li>
+                <li class="nav-item"><a class="nav-link" href="#results">Results</a></li>
+                <li class="nav-item"><a class="nav-link" href="education.html">Back</a></li>
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">Nepal Education Services Portal</h1>
+        <p class="lead mb-4">Access all educational services in one platform</p>
+        <div class="d-flex gap-3 justify-content-center">
+            <button class="btn btn-light btn-lg">Apply Now</button>
+            <button class="btn btn-outline-light btn-lg">Check Results</button>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" id="services">
+    <div class="container">
+        <h2 class="text-center mb-5">Education Services</h2>
+        <div class="row g-4">
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-pencil-square fs-1 text-primary mb-3"></i>
+                        <h3>Online Admission</h3>
+                        <p>Apply to schools and colleges online</p>
+                        <button class="btn btn-primary">Start Application</button>
+                    </div>
+                </div>
+            </div>
+
+          
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-award fs-1 text-success mb-3"></i>
+                        <h3>Scholarships</h3>
+                        <p>Apply and track scholarship applications</p>
+                        <button class="btn btn-success">View Schemes</button>
+                    </div>
+                </div>
+            </div>
+
+        
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-text fs-1 text-warning mb-3"></i>
+                        <h3>Documents</h3>
+                        <p>Request certificates and documents</p>
+                        <button class="btn btn-warning">Make Request</button>
+                    </div>
+                </div>
+            </div>
+
+         
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-graph-up fs-1 text-danger mb-3"></i>
+                        <h3>Exam Results</h3>
+                        <p>Check results and download certificates</p>
+                        <button class="btn btn-danger">Check Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="bg-light py-5" id="admission">
+    <div class="container">
+        <h2 class="text-center mb-5">Admission Process</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="timeline-step">
+                    <h4>Create Account</h4>
+                    <p>Register with your basic details</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="timeline-step">
+                    <h4>Select Program</h4>
+                    <p>Choose your desired course</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="timeline-step">
+                    <h4>Upload Documents</h4>
+                    <p>Submit required documents</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="timeline-step">
+                    <h4>Payment & Submit</h4>
+                    <p>Complete application process</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-5" id="scholarship">
+    <div class="container">
+        <div class="card border-primary">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="text-primary">Scholarship Opportunities</h2>
+                        <p class="lead">Apply for government and private scholarships</p>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Merit-based Scholarships</li>
+                            <li class="list-group-item">Need-based Financial Aid</li>
+                            <li class="list-group-item">Special Category Scholarships</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="display-4 text-primary">50+</div>
+                        <p>Available Scholarships</p>
+                        <button class="btn btn-primary btn-lg">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Document Requests</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h4>Request Certificate</h4>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Select Document Type</label>
+                                <select class="form-select">
+                                    <option>Transfer Certificate</option>
+                                    <option>Character Certificate</option>
+                                    <option>Migration Certificate</option>
+                                </select>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Student ID</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary mt-3">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h4>Recent Requests</h4>
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <span>Transfer Certificate</span>
+                                    <span class="badge bg-warning">Processing</span>
+                                </div>
+                            </a>
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+                            <style>
+                            
+                            .input-group .form-select,
+                            .input-group .form-control {
+                                min-width: 200px;  
+                                width: 1%;  
+                                flex-grow: 1;  
+                            }
+
+                            @media (min-width: 768px) {
+                                .input-group {
+                                    min-width: 800px;  
+                                }
+                            }
+                            </style>
+<section class="py-5" id="results">
+    <div class="container">
+        <h2 class="text-center mb-5">Exam Results</h2>
+        <div class="card">
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                       <div class="input-group">
+                    <!-- Degree Selection -->
+                    <select class="form-select" id="degreeSelect">
+                        <option value="" selected disabled>Select Degree</option>
+                        <option value="SEE">SEE (School Level)</option>
+                        <option value="+2">+2 (School Level)</option>
+                        <option value="bachelor">Bachelor's</option>
+                        <option value="master">Master's</option>
+                        <option value="phd">PhD</option>
+                    </select>
+
+                    <!-- Course Selection (Initially Hidden) -->
+                    <select class="form-select d-none" id="courseSelect" disabled>
+                        <option value="" selected disabled>Select Course</option>
+                        <!-- Courses will be populated dynamically based on degree -->
+                    </select>
+
+                    <!-- Symbol Number Input -->
+                    <input type="text" class="form-control" id="symbolInput" placeholder="Enter Symbol Number" disabled>
+
+                    <!-- Search Button -->
+                    <button class="btn btn-primary" id="searchBtn" type="button" disabled>Search</button>
+                </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Exam</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>+2 2082</td>
+                                        <td>2025-05-15</td>
+                                        <td><span class="badge bg-success">Published</span></td>
+                                        <td><button class="btn btn-sm btn-primary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SEE 2082</td>
+                                        <td>2025-05-15</td>
+                                        <td><span class="badge bg-success">Published</span></td>
+                                        <td><button class="btn btn-sm btn-primary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bachelor Degree 2082</td>
+                                        <td>2025-05-15</td>
+                                        <td><span class="badge bg-success">Published</span></td>
+                                        <td><button class="btn btn-sm btn-primary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Master Degree 2082</td>
+                                        <td>2025-05-15</td>
+                                        <td><span class="badge bg-success">Published</span></td>
+                                        <td><button class="btn btn-sm btn-primary">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Doctoral Degrees(PhD) 2082</td>
+                                        <td>2025-05-15</td>
+                                        <td><span class="badge bg-success">Published</span></td>
+                                        <td><button class="btn btn-sm btn-primary">View</button></td>
+                                    </tr>
+                                  
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="bg-dark text-white py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4>Contact Us</h4>
+                <p>Ministry of Education<br>
+                Kathmandu, Nepal<br>
+                Email: education@gov.np</p>
+            </div>
+            <div class="col-md-4">
+                <h4>Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white">Downloads</a></li>
+                    <li><a href="#" class="text-white">FAQ</a></li>
+                    <li><a href="#" class="text-white">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h4>Follow Us</h4>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white"><i class="bi bi-facebook fs-4"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-twitter fs-4"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-youtube fs-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const degreeMap = {
+    'bachelor': ['BCA','BSc CSIT', 'BBA', 'BBS', 'BEd', 'BE'],
+    'master': ['MCA','MSc CSIT', 'MBA', 'MBS', 'MEd', 'ME'],
+    'phd': ['PhD Computer Science', 'PhD Management', 'PhD Education']
+};
+
+const degreeSelect = document.getElementById('degreeSelect');
+const courseSelect = document.getElementById('courseSelect');
+const symbolInput = document.getElementById('symbolInput');
+const searchBtn = document.getElementById('searchBtn');
+
+// Handle degree selection
+degreeSelect.addEventListener('change', function() {
+    const selectedDegree = this.value;
+    
+    // Reset fields
+    courseSelect.classList.add('d-none');
+    courseSelect.disabled = true;
+    symbolInput.disabled = true;
+    symbolInput.value = '';
+    searchBtn.disabled = true;
+
+    if (selectedDegree === '+2') {
+        // For +2, directly enable symbol input
+        symbolInput.disabled = false;
+        symbolInput.placeholder = "Enter +2 Symbol Number";
+    } 
+    else if (selectedDegree === 'SEE') {
+        // For +2, directly enable symbol input
+        symbolInput.disabled = false;
+        symbolInput.placeholder = "Enter SEE Symbol Number";
+    }else if (degreeMap[selectedDegree]) {
+        // For degrees with courses, show course selection
+        courseSelect.classList.remove('d-none');
+        courseSelect.disabled = false;
+        populateCourses(selectedDegree);
+    }
+});
+
+// Handle course selection
+courseSelect.addEventListener('change', function() {
+    symbolInput.disabled = !this.value;
+    symbolInput.placeholder = this.value ? "Enter Symbol Number" : "Select Course First";
+    if (!this.value) searchBtn.disabled = true;
+});
+
+// Handle symbol number input
+symbolInput.addEventListener('input', function() {
+    searchBtn.disabled = !this.value.trim();
+});
+
+// Populate courses based on degree
+function populateCourses(degree) {
+    courseSelect.innerHTML = '<option value="" selected disabled>Select Course</option>';
+    degreeMap[degree].forEach(course => {
+        courseSelect.innerHTML += `<option value="${course}">${course}</option>`;
+    });
+}
+</script>
+</body>
+</html>

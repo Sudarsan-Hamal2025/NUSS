@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>नेपाल प्रहरी - Nepal Police Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <style>
+        :root {
+            --police-blue: #004785;
+            --police-red: #d32f2f;
+            --police-gold: #ffc107;
+        }
+         .hero-police {
+            background: linear-gradient(rgba(97, 97, 97, 0.9), rgba(19, 34, 48, 0.8)),
+                        url('images/police-headquater.jpg') center/cover;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .emergency-banner {
+            background: var(--police-red);
+            animation: pulseAlert 1.5s infinite;
+        }
+
+        .service-card-police {
+            border-left: 4px solid var(--police-blue);
+            transition: transform 0.3s;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <header class="bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg container">
+         
+            <a class="navbar-brand" href="#">
+                <img src="images/download.png" alt="Nepal Police" height="60">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                     <li class="nav-item"><a class="nav-link active" href="home.html">Home Page</a></li>
+                  
+                    <li class="nav-item"><a class="nav-link" href="#services">सेवाहरू</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#traffic">यातायात</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#wanted">खोजी</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#recruitment">भर्ना</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="btn-group">
+                        <button class="btn btn-sm btn-outline-secondary active">नेपाली</button>
+                        <button class="btn btn-sm btn-outline-secondary">English</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+ 
+    <div class="emergency-banner text-white text-center py-2">
+        <h5 class="mb-0">आपतकालीन: १००, ट्राफिक: १०३, महिला सेवा: १०४</h5>
+    </div>
+
+    <main>
+        
+        <section class="hero-police">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1 class="display-4 mb-4">नेपाल प्रहरी सेवा पोर्टल</h1>
+                        <button class="btn btn-danger btn-lg">तत्काल प्रतिवेदन</button>
+                    </div>
+                   <div class="col-md-6">
+                        <h1 class="display-4 mb-4"style="font-size: 50px;"> Nepal Police Service Portal</h1>
+                        <button class="btn btn-danger btn-lg">Immediate Report</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <h2 class="mb-4">प्रमुख सेवाहरू</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card-police h-100">
+                        <div class="card-body">
+                            <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                            <h3 class="h5 mt-2">FIR दर्ता</h3>
+                            <p>अनलाइन प्रतिवेदन दर्ता</p>
+                            <button class="btn btn-outline-primary">दर्ता गर्नुहोस्</button>
+                        </div>
+                    </div>
+                </div>
+              
+            </div>
+        </section>
+
+       
+        <section class="container my-5">
+            <div class="card">
+                <div class="card-body">
+                    <h3>अपराध प्रतिवेदन</h3>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label>घटनाको प्रकार</label>
+                                <select class="form-select">
+                                    <option>चोरी</option>
+                                    <option>हिंसा</option>
+                                    <option>साइबर अपराध</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label>स्थान</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label>विवरण</label>
+                                <textarea class="form-control" rows="4"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-primary">पेश गर्नुहोस्</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+      
+        <section class="container my-5">
+            <div class="row g-5">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4>सिफारिस पत्र</h4>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item">चरित्र प्रमाणपत्र</a>
+                                <a href="#" class="list-group-item">नागरिकता सिफारिस</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>यातायात अपडेट</h4>
+                            <div class="traffic-updates">
+                                <div class="alert alert-warning">काठमाडौं: कालोपुल चोकमा यातायात बन्देज</div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="container my-5">
+            <h3>खोजी सूची</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="images/Screenshot 2025-05-16 155244.png" class="card-img-top" alt="Wanted">
+                        <div class="card-body">
+                            <h5>जनक बहादुर</h5>
+                            <p>इनाम: रु ५०,०००</p>
+                            <button class="btn btn-danger">जानकारी दिनुहोस्</button>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </section>
+
+       
+        <section class="bg-light py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">भर्ना तथा प्रशिक्षण</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>प्रहरी भर्ना</h4>
+                                <div class="alert alert-info">
+                                    आवेदन मिति: २०८०/०४/१५ - २०८०/०५/१५
+                                </div>
+                                <button class="btn btn-primary">आवेदन गर्नुहोस्</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>प्रशिक्षण कार्यक्रम</h4>
+                                <ul class="list-group">
+                                    <li class="list-group-item">साइबर अपराध प्रशिक्षण</li>
+                                    <li class="list-group-item">यातायात व्यवस्थापन</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>सम्पर्क</h4>
+                    <p>नेपाल प्रहरी प्रधान कार्यालय<br>
+                    नक्साल, काठमाडौं<br>
+                    फोन: ०१-४२११२११</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>तपाईंको प्रहरी</h4>
+                    <div class="d-flex flex-column">
+                        <a href="#" class="text-white">सिफारिस पत्र</a>
+                        <a href="#" class="text-white">गुमेको सामान</a>
+                        <a href="#" class="text-white">साइबर अपराध</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Real-time updates
+        function updateTrafficAlerts() {
+            const alerts = [
+                "भक्तपुर: नागदह चोकमा सडक मर्मत कार्य",
+                "ललितपुर: पुलिस चेकपोस्ट स्थापना"
+            ];
+            const alertContainer = document.querySelector('.traffic-updates');
+            alerts.forEach(alert => {
+                const div = document.createElement('div');
+                div.className = 'alert alert-warning';
+                div.textContent = alert;
+                alertContainer.appendChild(div);
+            });
+        }
+        updateTrafficAlerts();
+    </script>
+    
+</body>
+</html>

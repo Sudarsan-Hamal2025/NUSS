@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Unified Government Services</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="new.css">
+    <link rel="stylesheet" href="darkmode/theme.css">
+    <style>
+        :root {
+            --gov-blue: #004785;
+            --gov-red: #dc3545;
+            --gov-gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #f8f9fa;
+            padding-top: 80px; /* Offset for fixed navbar */
+        }
+
+        .hero {
+            background: linear-gradient(rgba(190, 190, 190, 0.9), rgba(19, 34, 48, 0.8)),
+                        url('images/Untitled-1-181.jpg') center/cover;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 40px 20px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .emergency-banner {
+            background: var(--gov-red);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--gov-blue);
+            font-weight: 500;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--gov-red);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="images/download.jpeg" alt="Nepal Government Logo" height="60">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Services
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="Area.html">District Services (DAO)</a></li>
+                                <li><a class="dropdown-item" href="transport.html">Transport (TMO)</a></li>
+                                <li><a class="dropdown-item" href="medical.html">Health Services</a></li>
+                                 <li><a class="dropdown-item" href="explore.html">Direct Hospital Services</a></li>
+                                <li><a class="dropdown-item" href="police.html">Nepal Police</a></li>
+                                <li><a class="dropdown-item" href="education.html">Education</a></li>
+                                <li><a class="dropdown-item" href="job.html">Job Portal</a></li>
+                                <li><a class="dropdown-item" href="route.html">Bus and Flights Online Tickets</a></li>
+                                 <li><a class="dropdown-item" href="educationnp.html">Results/addmission/scholorship</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Search government services...">
+                        <button class="btn btn-outline-primary" type="submit">🕵️‍♂️</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     
+    <main>
+        <section class="hero">
+            <h1>Nepal Government Services Portal</h1>
+            <p>Access all government services in one unified platform</p>
+           
+        </section>
+
+        <div class="emergency-banner">
+            <h3>Emergency Contacts: Police 100 | Ambulance 102 | Fire 101</h3>
+        </div>
+
+        <section class="service-grid">
+            <div class="service-card" onclick="location.href='Area.html'">
+                <img src="images/download1.jpeg" alt="DAO" height="50">
+                <h3>District Services</h3>
+                <p>Citizenship, Documentation, Local Services</p>
+            </div>
+
+            <div class="service-card" onclick="location.href='transport.html'">
+                <img src="images/download1.jpeg" alt="Transport" height="50">
+                <h3>Transport Services</h3>
+                <p>License, Registration, Vehicle Services</p>
+            </div>
+
+            <div class="service-card" onclick="location.href='medical.html'">
+                <img src="images/download1.jpeg" alt="Health" height="50">
+                <h3>Health Services</h3>
+                <p>Hospital Info, Appointments, Health Records</p>
+            </div>
+              <div class="service-card" onclick="location.href='Education.html'">
+                <img src="images/download1.jpeg" alt="education" height="50">
+                <h3>Education Servuces</h3>
+                <p>SEE, +2 , Loksewa digital education</p>
+            </div>
+              <div class="service-card" onclick="location.href='job.html'">
+                <img src="images/download1.jpeg" alt="job" height="50">
+                <h3>Job Portal</h3>
+                <p>government and private job portal for both employee and company.</p>
+            </div>
+        </section>
+
+        <section class="news-section">
+            <h2>Government Updates</h2>
+            <div class="news-ticker">
+                <marquee behavior="scroll" direction="left">
+                    • New citizenship application process implemented • 
+                    Road tax payment deadline extended •
+                    COVID-19 vaccination centers updated •
+                    Portal is gonna add more services soon •
+                    Goverment has announced new financial system•
+                    New Startup business sonn get support from the goverment •
+                </marquee>
+            </div>
+        </section>
+
+        <section class="location-selector">
+            <h3>Select Your Location</h3>
+            <div class="location-fields">
+                <select name="province">
+                    <option value="">Select Province</option>
+                    <option>Koshi Province</option>
+                    <option>Madhesh Province</option>
+                    <option> Bagmati Province</option>
+                    <option> Gandaki Province</option>
+                    <option> Lumbini Province</option>
+                    <option> Karnali Province </option>
+                    <option>  Sudurpashimanchal Province</option>
+                    
+                </select>
+                <select name="district">
+                    <option value="">Select District</option>
+                    <option>Kathmandu</option>
+                    <option>Lalitpur</option>
+                    <option> Ilam</option>
+                    <option> Jhapa</option>
+                    <option> Kaski</option>
+                    <option> Sunwal</option>
+                    <option> Kapilbastu</option>
+                    <option> Dang</option>
+                    <option> Salyan</option>
+                    <option> Rukum</option>
+                    <option> Banke</option>
+                    <option> Bardiya</option>
+                    <option> Jumla</option>
+                   
+                </select>
+                <button class="confirm-location">Confirm</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>Contact Government</h4>
+                <p>Phone: 9810000000</p>
+                <p>Email: nepal@gov.np</p>
+            </div>
+            <div class="useful-links">
+                <h4>Quick Links</h4>
+                <a href="#">Download Forms</a>
+                <a href="#">Service Status</a>
+                <a href="#">FAQ</a>
+            </div>
+        </div>
+    </footer>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<button id="darkModeToggle" aria-label="Switch to dark mode"
+        style="position: fixed; bottom: 20px; right: 20px; padding: 10px 15px; background-color: #343a40; color: white; border: none; border-radius: 5px; cursor: pointer; z-index: 999;">
+  🌙 
+</button>
+
+<script src="darkmode/theme.js"></script>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Hospital Network</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="darkmode/theme.css">
+    <style>
+        :root {
+            --medical-blue: #007bff;
+            --medical-green: #28a745;
+            --medical-teal: #20c997;
+        }
+
+        .hospital-card {
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .hospital-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-light">
+     <button id="darkModeToggle">🌗</button>
+    <header class="bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg container">
+
+            <a class="navbar-brand" href="#">
+                <img src="images/download (2).png" alt="Hospital Network" height="50">
+                Nepal Health Connect
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="medical.html">Back</a></li>
+                </ul>
+                <div class="d-flex gap-3">
+                    <button class="btn btn-outline-primary"><a href="private.html" alt="booking" style="text-decoration: none; color: #28a745;"> Patient Login </a> </button>
+                    <button class="btn btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="container my-5">
+        <h2 class="mb-4">Featured Hospitals</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card hospital-card" onclick="showHospitalDetails('premium-care')">
+                    <img src="images/WESTPIXELS-60-scaled.jpg" class="card-img-top" alt="Premium Care Hospital">
+                    <div class="card-body">
+                        <h3>Premium Care Hospital</h3>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="badge bg-success">4.8 ★</span>
+                            <span class="text-muted">Kathmandu</span>
+                        </div>
+                        <p class="card-text">24/7 Emergency • Cardiology Center • 500+ Beds</p>
+                        <button class="btn btn-primary w-100">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card hospital-card" onclick="showHospitalDetails('city-medical')">
+                    <img src="images/cmh.jpg" class="card-img-top" alt="City Medical Complex">
+                    <div class="card-body">
+                        <h3>City Medical Complex</h3>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="badge bg-warning">4.5 ★</span>
+                            <span class="text-muted">Pokhara</span>
+                        </div>
+                        <p class="card-text">24/7 Emergency • Cancer Center • Pediatric Care • 300 Beds</p>
+                        <button class="btn btn-primary w-100">View Details</button>
+                    </div>
+                </div>
+            </div>
+              <div class="col-md-4">
+                <div class="card hospital-card" onclick="showHospitalDetails('Rapti Life Care')">
+                    <img src="images/rlc.jpg" class="card-img-top" alt="Rapti Life Care">
+                    <div class="card-body">
+                        <h3>Rapti Life Care</h3>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="badge bg-warning">4.1 ★</span>
+                            <span class="text-muted">Tulsipur</span>
+                        </div>
+                        <p class="card-text">24/7 Emergency • Pediatric Care • 200 Beds • physician service • opt service • operation • skin care •hemoriads </p>
+                        <button class="btn btn-primary w-100">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    
+    <section id="hospitalDetails" class="container my-5" style="display: none;">
+     
+        <div class="hospital-header bg-primary text-white p-5 rounded-3">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 id="hospitalName">Premium Care Hospital</h1>
+                    <div class="d-flex gap-3 align-items-center">
+                        <span class="badge bg-light text-dark">4.8 ★ (1.2k Reviews)</span>
+                        <span>24/7 Emergency Services</span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-light btn-lg">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hospital-content mt-4">
+            <div class="row g-4">
+              
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>Key Information</h4>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <strong>Address:</strong><br>
+                                    Bishal Nagar, Kathmandu
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Contact:</strong><br>
+                                    01-4221122 • emergency@premiumcare.com
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Specialties:</strong><br>
+                                    Cardiology, Neurology, Orthopedics
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+  
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4>Services & Facilities</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="medical-service">
+                                        <h5>Emergency Care</h5>
+                                        <p>24/7 emergency department with trauma center</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="medical-service">
+                                        <h5>Diagnostic Services</h5>
+                                        <p>MRI, CT Scan, Digital X-Ray, Lab Tests</p>
+                                    </div>
+                                </div>
+                            
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h4>Book Appointment</h4>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label>Select Department</label>
+                                        <select class="form-select">
+                                            <option>Cardiology</option>
+                                            <option>Neurology</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Preferred Doctor</label>
+                                        <select class="form-select">
+                                            <option>Dr. Anil Sharma</option>
+                                            <option>Dr. Sunita Gurung</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Appointment Date</label>
+                                        <input type="date" class="form-control">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Time Slot</label>
+                                        <select class="form-select">
+                                            <option>10:00 AM</option>
+                                            <option>11:00 AM</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-primary"><a href="private.html" alt="booking" style="text-decoration: none; color: white;"> Booking </a> </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showHospitalDetails(hospitalId) {
+            const detailsSection = document.getElementById('hospitalDetails');
+            detailsSection.style.display = 'block';
+            
+            // Scroll to details section
+            detailsSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Update hospital details based on selection
+            // You would typically fetch data from an API here
+            document.getElementById('hospitalName').textContent = 
+                hospitalId === 'premium-care' ? 'Premium Care Hospital' : 'City Medical Complex';
+        }
+       
+        
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="darkmode/theme.js"></script>
+</body>
+</html>

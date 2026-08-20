@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Unified Government Services Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="darkmode/theme.css">
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            overflow: hidden;
+            position: relative;
+        }
+
+    
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .bubbles li {
+            position: absolute;
+            list-style: none;
+            background: rgba(255, 255, 255, 0.15);
+            bottom: -150px;
+            border-radius: 50%;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 500px;
+            animation: slideUp 1s forwards;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            background: transparent;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group input:valid {
+            border-bottom-color: #4ecdc4;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label {
+            top: -5px;
+            font-size: 12px;
+            color: #4ecdc4;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+        }
+
+        .terms {
+            font-size: 14px;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .terms a {
+            color: #4ecdc4;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4ecdc4;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+        }
+
+        .social-signup {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .social-signup p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icon.facebook {
+            background: #3b5998;
+        }
+
+        .social-icon.google {
+            background: #dd4b39;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #4ecdc4;
+            text-decoration: none;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+        }
+
+        .back-button a {
+            padding: 10px 20px;
+            background: #fff;
+            color: #4ecdc4;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .back-button a:hover {
+            background: #4ecdc4;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <ul class="bubbles"></ul>
+
+  
+    <div class="back-button">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Create Account</h1>
+            <p>Join our community today!</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <input type="text" id="username" required>
+                <label>Full Name</label>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" required>
+                <label>Email Address</label>
+            </div>
+            
+            <div class="form-group">
+                <input type="tel" id="phone" required>
+                <label>Registered Phone Number</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" required>
+                <label>Password</label>
+                <span class="show-password" onclick="togglePassword()">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="confirmPassword" required>
+                <label>Confirm Password</label>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+
+        <div class="social-signup">
+            <p>Or sign up with</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon google"><i class="fab fa-google"></i></a>
+            </div>
+        </div>
+
+        <div class="login-link">
+            Already have an account? <a href="#">Log in</a>
+        </div>
+    </div>
+
+
+    <script src="js/api.js"></script>
+    <script>
+        // Create background bubbles
+        const bubbles = document.querySelector('.bubbles');
+        for (let i = 0; i < 20; i++) {
+            const li = document.createElement('li');
+            const size = Math.random() * 60 + 10;
+            li.style.width = `${size}px`;
+            li.style.height = `${size}px`;
+            li.style.left = `${Math.random() * 100}%`;
+            li.style.animationDelay = `${Math.random() * 5}s`;
+            bubbles.appendChild(li);
+        }
+
+        // Toggle password visibility
+        function togglePassword() {
+            const password = document.getElementById('password');
+            const eyeIcon = document.querySelector('.show-password i');
+
+            if (password.type === 'password') {
+                password.type = 'text';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                password.type = 'password';
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // Form Validation and submission
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validation
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters!', 'error');
+                return;
+            }
+
+            // Prepare user data
+            const userData = {
+                username,
+                email,
+                phone,
+                password
+            };
+
+            // Disable submit button during registration
+            const submitBtn = document.querySelector('.btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Signing up...';
+            submitBtn.disabled = true;
+
+            try {
+                // Call the API to register user
+                const response = await UserAPI.register(userData);
+
+                if (response.success) {
+                    showNotification('Account created successfully! Redirecting...', 'success');
+                    
+                    // Redirect to login page after delay
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    showNotification(response.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showNotification('An error occurred during registration', 'error');
+            } finally {
+                // Re-enable submit button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

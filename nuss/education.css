@@ -1,0 +1,74 @@
+/* Educational Portal Styles */
+.hero-edu {
+    background: linear-gradient(135deg, var(--edu-blue), #0d47a1);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.resource-btns {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.progress-bar {
+    background: #eee;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.progress {
+    background: var(--edu-green);
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.exam-tabs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.exam-tabs button {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 25px;
+}
+
+.portal-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2rem;
+}
+
+.teacher-portal {
+    border-left: 2px solid #eee;
+    padding-left: 3rem;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.video-thumbnail:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.notes-btn:hover::after {
+    content: " 📝";
+    animation: float 1s infinite;
+}

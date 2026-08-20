@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal DAO Services Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="darkmode/theme.css">
+    <style>
+        :root {
+            --gov-blue: #004785;
+            --gov-red: #dc3545;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, var(--gov-blue), #002349);
+        }
+
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gov-blue);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .district-selector {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+        }
+
+        .office-hierarchy {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .dao-section, .ado-section {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .dao-section { background: #e3f2fd; }
+        .ado-section { background: #fff3cd; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+         
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/download1.jpeg" alt="Nepal Government" style="height: 40px;">
+                DAO Services Portal
+            </a>
+            
+
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Transport</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#dao">DAO Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ado">ADO Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#locations">Locations</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="container my-5">
+        <div class="district-selector">
+            <h3>Select Your Location</h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <select class="form-select" id="provinceSelect">
+                        <option>Select Province</option>
+                        <option>Koshi</option>
+                        <option>Madhesh Province</option>
+                        <option> Bagmati Province</option>
+                        <option> Gandaki Province</option>
+                        <option> Lumbini Province</option>
+                        <option> Karnali Province</option>
+                        <option> Sudurpashimanchal Province</option>
+                       
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <select class="form-select" id="districtSelect">
+                        <option>Select District</option>
+                        <option>Kathmandu</option>
+                        <option>Lalitpur</option>
+                        <option> Dang</option>
+                        <option> Banke</option>
+                        <option> kaski</option>
+                        <option> Bardiya</option>
+                        <option> Salyan</option>
+                        <option> Rukum</option>
+                     
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="dao" class="container my-5">
+        <h2 class="mb-4">DAO Services</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card" data-bs-toggle="modal" data-bs-target="#citizenshipModal">
+                    <div class="card-body">
+                        <h5>Citizenship Certificate</h5>
+                        <p>Apply for new citizenship or duplicate</p>
+                        <button class="btn btn-primary">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+             <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card" data-bs-toggle="modal" data-bs-target="#citizenshipModal">
+                    <div class="card-body">
+                        <h5>Passport</h5>
+                        <p>Apply for new passport or duplicate</p>
+                        <button class="btn btn-primary">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+                <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card" data-bs-toggle="modal" data-bs-target="#citizenshipModal">
+                    <div class="card-body">
+                        <h5>Natonal Identification </h5>
+                        <p>Apply for new NID or duplicate</p>
+                        <button class="btn btn-primary">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </section>
+
+   
+    <section id="ado" class="container my-5">
+        <h3 class="mb-4">ADO Services</h3>
+        <div class="office-hierarchy">
+            <div class="dao-section">
+                <h4>District Administrative Office</h4>
+                <div class="ado-list">
+                    <div class="ado-section">
+                        <h5>Area Administrative Offices</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item">ADO Kathmandu Center</li>
+                            <li class="list-group-item">ADO Lalitpur South</li>
+                            <li class="list-group-item">ADO Tulsipur</li>
+                            <li class="list-group-item">ADO Ghorahi</li>
+
+                           
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <div class="modal fade" id="citizenshipModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Citizenship Application</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="citizenshipForm">
+                        <div class="row g-3">
+                         
+                            <div class="col-md-6">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Date of Birth</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Father Full Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Grandfather Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Mother Full Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                 <label for="userImage">Upload Your Image:</label><br><br>
+                                <input type="file" id="userImage" name="userImage" accept="image/*">
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-success">Submit Application</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Location Selection Logic
+        const provinceSelect = document.getElementById('provinceSelect');
+        const districtSelect = document.getElementById('districtSelect');
+
+        provinceSelect.addEventListener('change', () => {
+            // Fetch districts based on province (would need backend API)
+            districtSelect.innerHTML = '<option> Dang </option>'
+            '<option> Banke </option>';
+        });
+
+        // Form Handling
+        document.getElementById('citizenshipForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Handle form submission
+            alert('Application submitted successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('citizenshipModal')).hide();
+        });
+    </script>
+    <script src="darkmode/theme.js"></script>
+</body>
+</html>

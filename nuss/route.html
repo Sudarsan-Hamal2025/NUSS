@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Transit Hub - Transportation Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+
+    <style>
+        :root {
+            --transport-blue: #1e88e5;
+            --transport-green: #43a047;
+            --transport-orange: #fb8c00;
+        }
+
+        .route-card {
+            transition: transform 0.3s;
+            border-left: 4px solid var(--transport-blue);
+        }
+
+        .seat-available {
+            background: #c8e6c9 !important;
+        }
+
+        .seat-selected {
+            background: #a5d6a7 !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/busandflight.jpeg" alt="Logo" height="40">
+                Nepal Transit Hub
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+             
+                    <li class="nav-item"><a class="nav-link" href="#buses">Buses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#flights">Flights</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#routes">Routes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transport.html">Back</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <section class="container my-5">
+        <div class="card shadow">
+            <div class="card-body">
+                <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#busSearch">Bus Tickets</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#flightSearch">Flight Tickets</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-4">
+                  
+                    <div class="tab-pane fade show active" id="busSearch">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label>From</label>
+                                    <select class="form-select">
+                                        <option>Kathmandu</option>
+                                        <option>Pokhara</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>To</label>
+                                    <select class="form-select">
+                                        <option>Chitwan</option>
+                                        <option>Butwal</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Date</label>
+                                    <input type="date" class="form-control">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>&nbsp;</label>
+                                    <button class="btn btn-primary w-100">Search Buses</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="flightSearch">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label>Departure</label>
+                                    <select class="form-select">
+                                        <option>Kathmandu (KTM)</option>
+                                        <option>Pokhara (PKR)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Arrival</label>
+                                    <select class="form-select">
+                                        <option>Biratnagar (BIR)</option>
+                                        <option>Nepalgunj (KEP)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Depart Date</label>
+                                    <input type="date" class="form-control">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Travelers</label>
+                                    <input type="number" class="form-control" value="1">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>&nbsp;</label>
+                                    <button class="btn btn-primary w-100">Search Flights</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="container my-5">
+        <h3 class="mb-4">Available Routes</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card route-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>Kathmandu → Pokhara</h4>
+                                <p class="text-muted">Deluxe AC Bus • 6:30 AM</p>
+                            </div>
+                            <div class="text-end">
+                                <div class="h4 text-primary">Rs 1500</div>
+                                <small class="text-success">12 seats available</small>
+                                <button class="btn btn-sm btn-success mt-2" data-bs-toggle="modal" data-bs-target="#seatModal">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    </section>
+
+
+    <section class="container my-5">
+        <div class="card">
+            <div class="card-body">
+                <h4>Route Details - Kathmandu to Pokhara</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div id="routeMap" style="height: 300px; background: #eee;"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Schedule</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item">Departure: 6:30 AM</li>
+                            <li class="list-group-item">Arrival: 2:30 PM</li>
+                            <li class="list-group-item">Duration: 8 hrs</li>
+                        </ul>
+                        <h5 class="mt-3">Stops</h5>
+                        <ol>
+                            <li>Kalanki</li>
+                            <li>Naubise</li>
+                            <li>Muglin</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="modal fade" id="seatModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Select Your Seats</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="seat-layout">
+                       
+                        <div class="d-flex gap-2 mb-2">
+                            <div class="seat seat-available">1</div>
+                            <div class="seat seat-available">2</div>
+                            <div class="seat seat-available">3</div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-success">Confirm Selection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Live Tracking</h5>
+                        <p>Track your vehicle in real-time</p>
+                        <button class="btn btn-outline-primary">Track Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Fare Calculator</h5>
+                        <input type="number" class="form-control mb-2" placeholder="Enter distance">
+                        <button class="btn btn-outline-success">Calculate</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Special Offers</h5>
+                        <div class="text-success">15% off on first booking!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">About Us</a></li>
+                        <li><a href="#" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Partners</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Bus Operators</a></li>
+                        <li><a href="#" class="text-white">Airlines</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Download App</h5>
+                    <div class="d-flex gap-2">
+                        <img src="play-store-badge.png" alt="Play Store" style="height: 40px;">
+                        <img src="app-store-badge.png" alt="App Store" style="height: 40px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+    <script>
+        
+        document.querySelectorAll('.seat').forEach(seat => {
+            seat.addEventListener('click', function() {
+                this.classList.toggle('seat-selected');
+            });
+        });
+
+        // Initialize the map
+    var map = L.map('routeMap').setView([27.7172, 85.3240], 7);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Add routing control
+    L.Routing.control({
+        waypoints: [
+            L.latLng(27.7172, 85.3240),  // Kathmandu coordinates
+            L.latLng(28.2096, 83.9856)   // Pokhara coordinates
+        ],
+        routeWhileDragging: true,
+        show: false, // Hide alternative routes
+        addWaypoints: false,
+        draggableWaypoints: false,
+        fitSelectedRoutes: true,
+        lineOptions: {
+            styles: [{color: '#004785', opacity: 0.7, weight: 5}]
+        }
+    }).addTo(map);
+
+    // Add markers
+    var kathmanduMarker = L.marker([27.7172, 85.3240]).addTo(map)
+        .bindPopup('<b>Kathmandu</b><br>Capital City');
+        
+    var pokharaMarker = L.marker([28.2096, 83.9856]).addTo(map)
+        .bindPopup('<b>Pokhara</b><br>Tourist Hub');
+
+    // Set map bounds to show both locations
+    var bounds = L.latLngBounds(
+        [27.7172, 85.3240],
+        [28.2096, 83.9856]
+    );
+    map.fitBounds(bounds);
+    </script>
+</body>
+</html>
